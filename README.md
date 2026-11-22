@@ -1283,19 +1283,12 @@ void USART1_IRQHandler(){                   // USART1 RX interrupt
 ### Header File
 
 ```c
-<<<<<<< HEAD
-ecTIM2.h
-```
-
-```c
-=======
 #include "ecTIM2.h"
 ```
 
 ```c
 #ifndef __EC_TIM2_H
 #define __EC_TIM2_H
->>>>>>> 1f73f84d90ca19be11d6c4ee85f3593efc12e1ad
 
 #include "stm32f411xe.h"
 #include "ecPinNames.h"
@@ -1307,23 +1300,16 @@ ecTIM2.h
  extern "C" {
 #endif /* __cplusplus */
 
-<<<<<<< HEAD
 
 //////////////////////////////////////////////
 /* Timer Update Interrupt Configuration     */
 //////////////////////////////////////////////
 
-=======
->>>>>>> 1f73f84d90ca19be11d6c4ee85f3593efc12e1ad
 // Timer Update Interrupt Initialization
 void TIM_UI_init(TIM_TypeDef* TIMx, uint32_t msec);     // 16-bit  msec < 65,530 msec 
 void TIM_UI_init_us(TIM_TypeDef* TIMx, uint32_t usec);  // 16-bit  usec < 65,530 usec 
 
-<<<<<<< HEAD
-// Timer Update Interrupt On/OFf
-=======
 // Timer Update Interrupt On/Off
->>>>>>> 1f73f84d90ca19be11d6c4ee85f3593efc12e1ad
 void TIM_UI_enable(TIM_TypeDef* TIMx);
 void TIM_UI_disable(TIM_TypeDef* TIMx);
 
@@ -1331,14 +1317,11 @@ void TIM_UI_disable(TIM_TypeDef* TIMx);
 uint32_t is_UIF(TIM_TypeDef *TIMx);
 void clear_UIF(TIM_TypeDef *TIMx);
 
-<<<<<<< HEAD
 
 ////////////////////////////////////////////////////////////////
 /* Timer Counter Initialization                              */
 ////////////////////////////////////////////////////////////////
 
-=======
->>>>>>> 1f73f84d90ca19be11d6c4ee85f3593efc12e1ad
 // Timer Counter Initialization
 void TIM_init(TIM_TypeDef *TIMx, uint32_t msec); 
 void TIM_init_us(TIM_TypeDef *TIMx, uint32_t usec); 
@@ -1351,117 +1334,6 @@ void TIM_period_us(TIM_TypeDef* TIMx, uint32_t usec);
 uint32_t get_TIM_IRQn(TIM_TypeDef* TIMx);
 void TIM_clock_enable(TIM_TypeDef* TIMx);
 
-<<<<<<< HEAD
-
-```
-
-### TIM_init()
-
-Enables the timer clock, sets the counter period in msec (f_cnt = 10 kHz), and starts the timer as an up-counter.
-
-```c
-void TIM_init(TIM_TypeDef* TIMx, uint32_t msec)
-```
-
-**Parameters**
-
-- `TIMx` : Timer to initialize (e.g., `TIM2`, `TIM3`)
-- `msec` : Timer period in msec. `1` to `6,553`
-
-```c
-void TIM_init(TIM_TypeDef* TIMx, uint32_t msec){
-	// 1. Enable Timer CLOCK
-	TIM_clock_enable(TIMx);
-
-	// 2. Set CNT period
-	TIM_period_ms(TIMx, msec);
-
-	// 3. Counter Direction : Up-Counter (DIR = 0)
-	TIMx->CR1 &= ~TIM_CR1_DIR;
-
-	// 4. Enable Timer Counter
-	TIMx->CR1 |= TIM_CR1_CEN;
-}
-```
-
-**Example code**
-
-```c
-TIM_init(TIM3, 1000);	// 1 sec period
-```
-
-### TIM_init_us()
-
-Enables the timer clock, sets the counter period in usec (f_cnt = 1 MHz), and starts the timer as an up-counter.
-
-```c
-void TIM_init_us(TIM_TypeDef* TIMx, uint32_t usec)
-```
-
-**Parameters**
-
-- `TIMx` : Timer to initialize (e.g., `TIM2`, `TIM3`)
-- `usec` : Timer period in usec. `1` to `65,536` (16-bit ARR)
-
-```c
-void TIM_init_us(TIM_TypeDef* TIMx, uint32_t usec){
-	// 1. Enable Timer CLOCK
-	TIM_clock_enable(TIMx);
-
-	// 2. Set CNT period
-	TIM_period_us(TIMx, usec);
-
-	// 3. Counter Direction : Up-Counter (DIR = 0)
-	TIMx->CR1 &= ~TIM_CR1_DIR;
-
-	// 4. Enable Timer Counter
-	TIMx->CR1 |= TIM_CR1_CEN;
-}
-```
-
-**Example code**
-
-```c
-TIM_init_us(TIM2, 500);	// 500 usec period
-```
-
-### TIM_period_us()
-
-Sets the prescaler and auto-reload register so that the counter runs at 1 MHz with the given period in usec.
-
-```c
-void TIM_period_us(TIM_TypeDef* TIMx, uint32_t usec)
-```
-
-**Parameters**
-
-- `TIMx` : Timer to configure
-- `usec` : Timer period in usec. `1` to `65,536` (16-bit ARR)
-
-```c
-void TIM_period_us(TIM_TypeDef* TIMx, uint32_t usec){
-	uint32_t Sys_CLK = EC_SYSCLK;			// 84MHz (PLL) or 16MHz (HSI)
-
-	// Counter Frequency (f_cnt)
-	uint32_t f_cnt = 1000000UL;				// 1 MHz -> 1 count = 1 usec
-
-	// Prescaler Value : f_cnt = Sys_CLK / (PSC + 1)
-	uint32_t PSCval = Sys_CLK / f_cnt;		// 84
-	TIMx->PSC = PSCval - 1;					// PSC = 83
-
-	// Reload Value (ARR) for usec unit
-	uint32_t ARRval = (f_cnt / 1000000UL) * usec;
-	TIMx->ARR = ARRval - 1;
-}
-```
-
-**Example code**
-
-```c
-TIM_period_us(TIM2, 1000);	// 1 msec period
-```
-
-=======
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
@@ -1473,7 +1345,7 @@ TIM_period_us(TIM2, 1000);	// 1 msec period
 
 Initializes the selected timer with the given period in milliseconds, enables the update interrupt, and enables the timer's IRQ in the NVIC. An update event (overflow) occurs every `msec` milliseconds.
 
-​```c
+```c
 void TIM_UI_init(TIM_TypeDef* TIMx, uint32_t msec)
 ```
 
@@ -1641,7 +1513,111 @@ void TIM3_IRQHandler(void){
 }
 ```
 
----
+### TIM_init()
+
+Enables the timer clock, sets the counter period in msec (f_cnt = 10 kHz), and starts the timer as an up-counter.
+
+```c
+void TIM_init(TIM_TypeDef* TIMx, uint32_t msec)
+```
+
+**Parameters**
+
+- `TIMx` : Timer to initialize (e.g., `TIM2`, `TIM3`)
+- `msec` : Timer period in msec. `1` to `6,553`
+
+```c
+void TIM_init(TIM_TypeDef* TIMx, uint32_t msec){
+	// 1. Enable Timer CLOCK
+	TIM_clock_enable(TIMx);
+
+	// 2. Set CNT period
+	TIM_period(TIMx, msec);
+
+	// 3. Counter Direction : Up-Counter (DIR = 0)
+	TIMx->CR1 &= ~TIM_CR1_DIR;
+
+	// 4. Enable Timer Counter
+	TIMx->CR1 |= TIM_CR1_CEN;
+}
+```
+
+**Example code**
+
+```c
+TIM_init(TIM3, 1000);	// 1 sec period
+```
+
+### TIM_init_us()
+
+Enables the timer clock, sets the counter period in usec (f_cnt = 1 MHz), and starts the timer as an up-counter.
+
+```c
+void TIM_init_us(TIM_TypeDef* TIMx, uint32_t usec)
+```
+
+**Parameters**
+
+- `TIMx` : Timer to initialize (e.g., `TIM2`, `TIM3`)
+- `usec` : Timer period in usec. `1` to `65,536` (16-bit ARR)
+
+```c
+void TIM_init_us(TIM_TypeDef* TIMx, uint32_t usec){
+	// 1. Enable Timer CLOCK
+	TIM_clock_enable(TIMx);
+
+	// 2. Set CNT period
+	TIM_period_us(TIMx, usec);
+
+	// 3. Counter Direction : Up-Counter (DIR = 0)
+	TIMx->CR1 &= ~TIM_CR1_DIR;
+
+	// 4. Enable Timer Counter
+	TIMx->CR1 |= TIM_CR1_CEN;
+}
+```
+
+**Example code**
+
+```c
+TIM_init_us(TIM2, 500);	// 500 usec period
+```
+
+### TIM_period_us()
+
+Sets the prescaler and auto-reload register so that the counter runs at 1 MHz with the given period in usec.
+
+```c
+void TIM_period_us(TIM_TypeDef* TIMx, uint32_t usec)
+```
+
+**Parameters**
+
+- `TIMx` : Timer to configure
+- `usec` : Timer period in usec. `1` to `65,536` (16-bit ARR)
+
+```c
+void TIM_period_us(TIM_TypeDef* TIMx, uint32_t usec){
+	uint32_t Sys_CLK = EC_SYSCLK;			// 84MHz (PLL) or 16MHz (HSI)
+
+	// Counter Frequency (f_cnt)
+	uint32_t f_cnt = 1000000UL;				// 1 MHz -> 1 count = 1 usec
+
+	// Prescaler Value : f_cnt = Sys_CLK / (PSC + 1)
+	uint32_t PSCval = Sys_CLK / f_cnt;		// 84
+	TIMx->PSC = PSCval - 1;					// PSC = 83
+
+	// Reload Value (ARR) for usec unit
+	uint32_t ARRval = (f_cnt / 1000000UL) * usec;
+	TIMx->ARR = ARRval - 1;
+}
+```
+
+**Example code**
+
+```c
+TIM_period_us(TIM2, 1000);	// 1 msec period
+```
 
 
 
