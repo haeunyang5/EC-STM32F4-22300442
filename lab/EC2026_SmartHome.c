@@ -302,6 +302,7 @@ void Ventilation(void) {
         PWM_duty(VENTILATION_FAN, 1.0f) ;   // Fan ON
         OpenServoWindow() ;                 // Open servo window
         Message("VENTILATION ON") ;
+        LCD_clear_down() ;
     }
     else if (veltilation && temperature < TEMP_LOW && humidity < HUMI_LOW) {
         veltilation = 0 ;
@@ -313,6 +314,7 @@ void Ventilation(void) {
     snprintf(lcd_line, sizeof(lcd_line), "%02lu%c, %02lu%%%s", temperature, 0xDF, humidity, veltilation ? ", VENT" : "") ; // if Veltilation -> VENT
     LCD_setCursor(0, 1) ;
     LCD_print(lcd_line) ;
+    LCD_clear_down() ;
 }
 
 void OpenServoWindow() { 
